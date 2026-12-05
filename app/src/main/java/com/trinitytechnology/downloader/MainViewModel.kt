@@ -34,10 +34,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     val jobs = mutableStateListOf<Job>()
-    var quality by mutableStateOf(
+    private var qualityState by mutableStateOf(
         runCatching { Quality.valueOf(prefs.getString("quality", "BEST")!!) }.getOrDefault(Quality.BEST)
     )
-        private set
+    val quality: Quality get() = qualityState
     var autoClipboard by mutableStateOf(prefs.getBoolean("auto", true))
         private set
     var info by mutableStateOf("")
@@ -54,7 +54,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setQuality(q: Quality) {
-        quality = q
+        qualityState = q
         prefs.edit().putString("quality", q.name).apply()
     }
 
